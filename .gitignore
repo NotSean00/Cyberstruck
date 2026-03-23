@@ -1,0 +1,18 @@
+# Build artifacts
+cyberstrike-ai
+cyberstrike-ai.exe
+
+# Runtime data
+data/
+tmp/
+
+# Python virtual environment
+venv/
+
+# Logs
+*.log
+
+# SQLite databases
+*.db
+*.db-shm
+*.db-wal
