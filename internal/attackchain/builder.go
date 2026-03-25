@@ -14,6 +14,7 @@ import (
 	"cyberstrike-ai/internal/agent"
 	"cyberstrike-ai/internal/config"
 	"cyberstrike-ai/internal/database"
+	"cyberstrike-ai/internal/httputil"
 	"cyberstrike-ai/internal/openai"
 
 	"github.com/google/uuid"
@@ -44,12 +45,7 @@ type Chain struct {
 
 // NewBuilder 创建新的攻击链构建器
 func NewBuilder(db *database.DB, openAIConfig *config.OpenAIConfig, logger *zap.Logger) *Builder {
-	transport := &http.Transport{
-		MaxIdleConns:        100,
-		MaxIdleConnsPerHost: 10,
-		IdleConnTimeout:     90 * time.Second,
-	}
-	httpClient := &http.Client{Timeout: 5 * time.Minute, Transport: transport}
+	httpClient := &http.Client{Timeout: 5 * time.Minute, Transport: httputil.NewLLMTransport()}
 
 	// 优先使用配置文件中的统一 Token 上限（config.yaml -> openai.max_total_tokens）
 	maxTokens := 0

@@ -14,6 +14,7 @@ import (
 	"cyberstrike-ai/internal/config"
 	"cyberstrike-ai/internal/database"
 	"cyberstrike-ai/internal/handler"
+	"cyberstrike-ai/internal/httputil"
 	"cyberstrike-ai/internal/knowledge"
 	"cyberstrike-ai/internal/logger"
 	"cyberstrike-ai/internal/mcp"
@@ -184,7 +185,8 @@ func New(cfg *config.Config, log *logger.Logger) (*App, error) {
 		}
 
 		httpClient := &http.Client{
-			Timeout: 30 * time.Minute,
+			Timeout:   30 * time.Minute,
+			Transport: httputil.NewLLMTransport(),
 		}
 		openAIClient := openai.NewClient(&cfg.OpenAI, httpClient, log.Logger)
 		embedder := knowledge.NewEmbedder(&cfg.Knowledge, &cfg.OpenAI, openAIClient, log.Logger)
@@ -1315,7 +1317,8 @@ func initializeKnowledge(
 	}
 
 	httpClient := &http.Client{
-		Timeout: 30 * time.Minute,
+		Timeout:   30 * time.Minute,
+		Transport: httputil.NewLLMTransport(),
 	}
 	openAIClient := openai.NewClient(&cfg.OpenAI, httpClient, logger)
 	embedder := knowledge.NewEmbedder(&cfg.Knowledge, &cfg.OpenAI, openAIClient, logger)

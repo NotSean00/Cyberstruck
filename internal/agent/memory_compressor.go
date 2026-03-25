@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"cyberstrike-ai/internal/config"
+	"cyberstrike-ai/internal/httputil"
 	"cyberstrike-ai/internal/openai"
 
 	"github.com/pkoukk/tiktoken-go"
@@ -119,7 +120,8 @@ func NewMemoryCompressor(cfg MemoryCompressorConfig) (*MemoryCompressor, error) 
 		}
 		if cfg.HTTPClient == nil {
 			cfg.HTTPClient = &http.Client{
-				Timeout: 5 * time.Minute,
+				Timeout:   5 * time.Minute,
+				Transport: httputil.NewLLMTransport(),
 			}
 		}
 		cfg.CompletionClient = NewOpenAICompletionClient(cfg.OpenAIConfig, cfg.HTTPClient, cfg.Logger)
